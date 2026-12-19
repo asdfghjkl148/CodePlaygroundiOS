@@ -1,0 +1,62 @@
+# Xcode
+build/
+Build/
+DerivedData/
+*.xcodeproj/*.xcuserdata/
+*.xcuserstate
+xcuserdata/
+project.xcworkspace/
+*.xcworkspace/
+*.xcodeproj/project.xcworkspace/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcuserdatad/
+
+# 用户设置（含个人路径，不应提交）
+**/xcshareddata/WorkspaceSettings.xcsettings
+**/xcuserdata/**
+
+# 构建产物
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.app
+*.archive
+*.xcarchive
+
+# 签名材料（绝对不能提交！）
+*.p12
+*.mobileprovision
+*.cer
+*.pem
+*.key
+*.csr
+Signing/
+certificates/
+*.base64
+
+# Swift Package Manager
+.build/
+Packages/
+Package.resolved
+
+# macOS / 系统
+.DS_Store
+*.swp
+*~
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+
+# CocoaPods（如以后用到）
+Pods/
+
+# Fastlane（如以后用到）
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+
+# 临时文件
+*.tmp
+*.log
