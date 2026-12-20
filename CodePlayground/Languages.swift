@@ -133,8 +133,9 @@ enum CodeLanguage: String, CaseIterable, Identifiable {
 
             const style = document.createElement("style");
             style.textContent = `
+              * { box-sizing: border-box; }
               body { margin: 0; font-family: -apple-system, "PingFang SC", sans-serif; background: radial-gradient(circle at 20% 10%, #2b2f66 0%, #101018 55%); color: #eceef8; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
-              .card { width: 82%; max-width: 340px; padding: 28px 24px; border-radius: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 24px 60px rgba(0,0,0,0.45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: center; }
+              .card { width: 86%; max-width: 340px; padding: 28px 24px; border-radius: 24px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 24px 60px rgba(0,0,0,0.45); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); text-align: center; }
               .card h1 { font-size: 21px; margin: 0 0 6px; }
               .card p { font-size: 13px; color: #aab0cc; margin: 0 0 18px; }
               #count { font-size: 54px; font-weight: 800; margin: 4px 0 18px; background: linear-gradient(120deg, #7aa2f7, #bb9af7); -webkit-background-clip: text; background-clip: text; color: transparent; }
