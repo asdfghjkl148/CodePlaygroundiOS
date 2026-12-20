@@ -1,90 +1,51 @@
-# code Integrated Development Environment · iOS 版源码
+# 代码游乐场 CodePlayground（iOS）
 
-把「多语言网页代码编辑器」打包成原生 iOS App 的完整 Xcode 项目。
+一个运行在 iPhone / iPad 上的编程实验软件，SwiftUI + WKWebView 架构：
 
-- **最低系统**：iOS 16.0
-- **支持设备**：iPhone + iPad（自动适配横竖屏）
-- **架构**：SwiftUI 外壳 + WKWebView 加载 `www/` 里的网页编辑器
-- **语言**：Python / C++ / JavaScript / Lua 本地离线；Java / C# / Go / Rust / PHP / Swift 联网编译
-- **分发方式**：GitHub Actions 云 Mac 编译出**未签名 IPA** → Windows 上用 Sideloadly 签名侧载 → 不上 App Store
+- **5 种语言切换**：Python、C++、Java、JavaScript、C#（顶部彩色芯片，切换时各自保留代码）
+- **图形化界面**：深色编辑器、CodeMirror 语法高亮、行号、自动闭合括号、括号匹配、当前行高亮
+- **交互式运行**：
+  - Python / C++ / Java / C#：调用 Judge0 公共在线编译服务（`ce.judge0.com`），输出显示在底部面板，支持填写标准输入 stdin
+  - JavaScript：在 App 内的 WKWebView 网页引擎里本地运行，带控制台输出面板，无需联网
+- **JavaScript 网页预览 + 导出 HTML**：点「运行」或「预览」打开全屏网页预览；菜单里可导出完整可独立打开的 `.html`
+- **打开文件 / 导出文件**：通过系统文件选择器打开 `.py .cpp .cc .cxx .h .java .js .mjs .cs .txt` 等源码文件（自动识别语言），打开 `.html` 直接网页预览；可把当前代码导出成对应扩展名的源码文件
 
-## 目录结构（完整 Xcode 项目）
+## 目录结构
 
 ```
 CodePlaygroundiOS/
-├── .gitignore                       # 排除构建产物、签名材料
-├── README.md                        # 本说明
-├── .github/
-│   └── workflows/
-│       └── build.yml                # 云 Mac 编译未签名 IPA
+├── .github/workflows/build.yml          # GitHub Actions：云端 Mac 打包未签名 IPA
+├── exportOptions.plist
 ├── CodePlayground.xcodeproj/
-│   ├── project.pbxproj              # 工程配置（iOS 16 目标）
-│   └── xcshareddata/
-│       └── xcschemes/
-│           └── CodePlayground.xcscheme   # 共享 scheme（CI 编译必需）
 └── CodePlayground/
-    ├── App.swift                    # @main 入口 + 横竖屏控制
-    ├── ContentView.swift            # 主界面 + 工具栏（导入/分享/全屏）
-    ├── WebView.swift                # WKWebView 封装 + JS 桥接
-    ├── Info.plist                   # 应用配置
-    ├── Assets.xcassets/             # 图标、主题色
-    └── www/                         # 网页资源目录（Folder Reference）
-        └── code-playground.html     # 完整网页编辑器（1.8MB，内置所有引擎）
+    ├── App.swift                        # App 入口
+    ├── ContentView.swift                # 主界面（标题栏、语言芯片、编辑器、输出面板、操作栏）
+    ├── Languages.swift                  # 5 种语言配置与示例代码
+    ├── WebView.swift                    # WKWebView 编辑器 + 原生/JS 桥接
+    ├── Runner.swift                     # Judge0 在线运行 + JS 网页预览 HTML 生成
+    ├── PreviewView.swift                # 全屏网页预览（可刷新、导出 HTML）
+    ├── FileSupport.swift                # 文件打开/导出文档类型
+    ├── Info.plist
+    ├── Assets.xcassets/
+    └── www/
+        ├── editor.html                  # 代码编辑器页面
+        ├── editor.css                   # 编辑器主题
+        ├── editor.js                    # CodeMirror 初始化与桥接
+        └── lib/                         # 本地 CodeMirror 5.65.18（离线可用）
 ```
 
-## 三步拿到 IPA
+## 云端打包未签名 IPA
 
-### 第 1 步：上传 GitHub
+推送到 `main` 后 GitHub Actions 自动运行「构建未签名 IPA」（也可在 Actions 页面手动 Run workflow）：
 
-在 https://github.com/new 新建一个**空仓库**（不要勾 README），然后在本目录执行：
+1. 打开仓库 **Actions** → 最新运行 → 底部 **Artifacts** 下载 `CodePlayground-unsigned-IPA`
+2. 解压得到 `CodePlayground-unsigned.ipa`
+3. Windows 上用 Sideloadly 打开 IPA，填 Apple ID 签名后安装到 iPhone
 
-```bash
-cd CodePlaygroundiOS
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/你的用户名/仓库名.git
-git push -u origin main
-```
+无需 Mac、无需 Apple 开发者账号、无需任何证书或 Secrets。
 
-隐藏的 `.github/`、`.gitignore` 会被 `git add .` 自动包含。
+## 运行说明
 
-### 第 2 步：云端编译未签名 IPA
-
-1. 进入仓库 **Actions** 标签页。
-2. 左侧选「**构建未签名 IPA**」→ 右侧点 **Run workflow** → 确认运行。
-3. 等待编译完成（几分钟）。workflow 使用 `CODE_SIGNING_ALLOWED=NO`，**不需要任何证书、描述文件、Secrets、开发者账号**。
-4. 编译完成后，在该次运行页面底部 **Artifacts** 下载 `CodePlayground-unsigned-IPA`（zip 包，解压得到 `CodePlayground-unsigned.ipa`）。
-
-> 也可以推送代码到 main 或打 `v*` 标签自动触发。GitHub 免费额度个人用足够。
-
-### 第 3 步：Windows 上用 Sideloadly 签名侧载
-
-1. Windows 安装 **Sideloadly**（https://sideloadly.io/ ），同时安装 **iTunes**（提供 Apple 设备驱动与依赖）。
-2. 用数据线把 iPhone 连到电脑，手机上点「信任此电脑」。
-3. 打开 Sideloadly：
-   - **IPA** 栏选择下载的 `CodePlayground-unsigned.ipa`
-   - **Apple ID** 填你的 Apple ID（建议用专门的小号，别用主账号；免费账号即可，无需开发者账号）
-   - 填上该 Apple ID 的密码 / app 专用密码
-4. 点 **Start** 开始签名并安装。首次会要求输入 Apple ID 密码/验证码。
-5. 安装完成后，手机上可能出现证书提示：到 **设置 → 通用 → VPN与设备管理 → 你的 Apple ID → 信任**。
-
-**免费 Apple ID 签名限制**：App 有效期 **7 天**，到期后需重新用 Sideloadly 签名安装（或用 AltStore 自动续签）。这是苹果对免费账号的限制，与 App 本身无关。
-
-## 常见问题
-
-**Q：workflow 编译失败，提示找不到 scheme？**
-A：确认 `CodePlayground.xcodeproj/xcshareddata/xcschemes/CodePlayground.xcscheme` 存在。已随项目提供，勿删。
-
-**Q：Sideloadly 提示 IPA 签名无效 / 无法安装？**
-A：本工作流产出的是**未签名** IPA，Sideloadly 会用自己的证书重签，属正常流程。若失败，检查 Apple ID 密码、app 专用密码是否正确，手机是否信任电脑。
-
-**Q：运行时白屏？**
-A：确认 `www/code-playground.html` 存在，且 `www` 目录在 Build Phases → Copy Bundle Resources 里（已配置好）。
-
-**Q：在线语言（Java/C# 等）不能用？**
-A：这些依赖 Piston 在线编译，需联网。离线请用 Python/C++/JS/Lua。
-
-**Q：想本地 Mac 编译？**
-A：用 Xcode 15+ 打开 `CodePlayground.xcodeproj`，选 Target → Signing → 勾 Automatically manage signing → 选 Team → 点 Run。
+- Python / C++ / Java / C# 的在线运行依赖网络，使用的是 Judge0 免费公共接口，请求过多可能被限流；若提示连接失败，检查网络后重试。
+- Java 示例的公共类名必须为 `Main`（Judge0 的入口类约定）。
+- JavaScript 完全离线运行；如果写的是完整 HTML（以 `<!DOCTYPE` / `<html` 开头或包含 `<body>`），预览和导出的就是原 HTML，否则会包装成带底部控制台面板的完整页面。

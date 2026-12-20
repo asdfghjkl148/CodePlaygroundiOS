@@ -1,0 +1,135 @@
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #12121b;
+  -webkit-text-size-adjust: 100%;
+}
+
+#editor-host {
+  position: fixed;
+  inset: 0;
+}
+
+/* ---------- CodeMirror 基础暗色主题 ---------- */
+.CodeMirror {
+  height: 100%;
+  background: linear-gradient(180deg, #141420 0%, #101018 100%);
+  color: #e8e8f2;
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.CodeMirror-scroll {
+  -webkit-overflow-scrolling: touch;
+}
+
+.CodeMirror-lines {
+  padding: 12px 0 90px 0;
+}
+
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  padding: 0 16px 0 10px;
+}
+
+.CodeMirror-gutters {
+  background: #0d0d16;
+  border-right: 1px solid rgba(255, 255, 255, 0.055);
+  padding-top: 12px;
+  padding-bottom: 90px;
+}
+
+.CodeMirror-linenumber {
+  color: #4b4d68;
+  padding: 0 10px 0 12px;
+  font-size: 12px;
+  min-width: 26px;
+}
+
+.CodeMirror-cursor {
+  border-left: 2px solid #86aaff;
+  border-right: none;
+}
+
+.CodeMirror-selected {
+  background: rgba(122, 162, 247, 0.22) !important;
+}
+
+.CodeMirror-focused .CodeMirror-selected {
+  background: rgba(122, 162, 247, 0.30) !important;
+}
+
+.CodeMirror-activeline-background {
+  background: rgba(255, 255, 255, 0.028);
+}
+
+.CodeMirror-matchingbracket {
+  color: #9ece6a !important;
+  background: rgba(158, 206, 106, 0.14);
+  border-radius: 2px;
+}
+
+.CodeMirror-nonmatchingbracket {
+  color: #f7768e !important;
+}
+
+/* ---------- 语法高亮配色（东京夜幕风格） ---------- */
+.cm-s-playground .cm-keyword { color: #c099ff; }
+.cm-s-playground .cm-atom { color: #ff9e64; }
+.cm-s-playground .cm-number { color: #ff9e64; }
+.cm-s-playground .cm-def { color: #7aa2f7; }
+.cm-s-playground .cm-variable { color: #e8e8f2; }
+.cm-s-playground .cm-variable-2 { color: #7dcfff; }
+.cm-s-playground .cm-variable-3,
+.cm-s-playground .cm-type { color: #2ac3de; }
+.cm-s-playground .cm-property { color: #7dcfff; }
+.cm-s-playground .cm-operator { color: #89ddff; }
+.cm-s-playground .cm-comment { color: #5d6180; font-style: italic; }
+.cm-s-playground .cm-string { color: #9ece6a; }
+.cm-s-playground .cm-string-2 { color: #9ece6a; }
+.cm-s-playground .cm-meta { color: #f7768e; }
+.cm-s-playground .cm-qualifier { color: #2ac3de; }
+.cm-s-playground .cm-builtin { color: #2ac3de; }
+.cm-s-playground .cm-tag { color: #f7768e; }
+.cm-s-playground .cm-attribute { color: #bb9af7; }
+.cm-s-playground .cm-error { color: #f7768e; }
+.cm-s-playground .cm-link { color: #7aa2f7; text-decoration: underline; }
+
+/* 移动端滚动条弱化 */
+.CodeMirror-vscrollbar::-webkit-scrollbar,
+.CodeMirror-hscrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.CodeMirror-vscrollbar::-webkit-scrollbar-thumb,
+.CodeMirror-hscrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+}
+
+/* 兜底：CodeMirror 未加载时的原生文本框 */
+.fallback-editor {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  resize: none;
+  padding: 12px 14px;
+  background: #101018;
+  color: #e8e8f2;
+  font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-appearance: none;
+}

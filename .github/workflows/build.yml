@@ -21,26 +21,63 @@ jobs:
       - name: 列出 scheme
         run: xcodebuild -list -project CodePlayground.xcodeproj
 
-      - name: Archive
+      - name: Archive（关闭签名）
         run: |
           xcodebuild archive \
             -project CodePlayground.xcodeproj \
             -scheme CodePlayground \
             -configuration Release \
-            -archivePath build/CodePlayground.xcarchive \
+            -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/CodePlayground.xcarchive" \
             CODE_SIGN_IDENTITY="" \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_ALLOWED=NO
 
-      - name: 导出 IPA（未签名）
+      - name: 导出未签名 IPA
         run: |
-          xcodebuild -exportArchive \
-            -archivePath build/CodePlayground.xcarchive \
-            -exportPath build/output \
-            -exportOptionsPlist exportOptions.plist
+          set -u
+          ARCHIVE="$RUNNER_TEMP/CodePlayground.xcarchive"
+          OUT="$RUNNER_TEMP/exported"
+          IPA="$RUNNER_TEMP/CodePlayground-unsigned.ipa"
+          rm -rf "$OUT" "$IPA"
+          mkdir -p "$OUT"
 
-      - name: 上传 IPA
+          echo "── 尝试标准导出 ──"
+          if xcodebuild -exportArchive \
+              -archivePath "$ARCHIVE" \
+              -exportPath "$OUT" \
+              -exportOptionsPlist exportOptions.plist \
+              CODE_SIGNING_ALLOWED=NO; then
+            STANDARD_IPA=$(find "$OUT" -name '*.ipa' -print -quit)
+            if [ -n "$STANDARD_IPA" ]; then
+              cp "$STANDARD_IPA" "$IPA"
+              echo "✅ 标准导出成功"
+            fi
+          else
+            echo "标准导出未成功，改用手动打包"
+          fi
+
+          if [ ! -f "$IPA" ]; then
+            echo "── 手动打包 ──"
+            APP_PATH="$ARCHIVE/Products/Applications/CodePlayground.app"
+            if [ ! -d "$APP_PATH" ]; then
+              echo "未找到 .app，归档目录："
+              find "$ARCHIVE/Products" -maxdepth 4
+              exit 1
+            fi
+            mkdir -p "$RUNNER_TEMP/ipa/Payload"
+            rm -rf "$RUNNER_TEMP/ipa/Payload/CodePlayground.app"
+            cp -R "$APP_PATH" "$RUNNER_TEMP/ipa/Payload/CodePlayground.app"
+            ( cd "$RUNNER_TEMP/ipa" && zip -qry "$IPA" Payload )
+            echo "✅ 手动打包成功"
+          fi
+
+          ls -lh "$IPA"
+
+      - name: 上传 IPA 产物
         uses: actions/upload-artifact@v4
         with:
-          name: CodePlayground-unsigned-ipa
-          path: build/output/*.ipa
+          name: CodePlayground-unsigned-IPA
+          path: ${{ runner.temp }}/CodePlayground-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 90

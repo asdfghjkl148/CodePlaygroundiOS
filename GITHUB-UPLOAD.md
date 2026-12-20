@@ -44,8 +44,8 @@ git push -u origin main
 
 - [ ] `CodePlayground.xcodeproj/project.pbxproj` 存在
 - [ ] `CodePlayground.xcodeproj/xcshareddata/xcschemes/CodePlayground.xcscheme` 存在（CI 编译必需）
-- [ ] `App.swift`、`ContentView.swift`、`WebView.swift`、`Info.plist` 齐全
-- [ ] `www/code-playground.html` 存在（1.8MB）
+- [ ] `App.swift`、`ContentView.swift`、`WebView.swift`、`Languages.swift`、`Runner.swift`、`PreviewView.swift`、`FileSupport.swift`、`Info.plist` 齐全
+- [ ] `www/editor.html`、`www/editor.css`、`www/editor.js`、`www/lib/` 存在
 - [ ] `.github/workflows/build.yml` 存在（隐藏文件夹）
 - [ ] `.gitignore` 存在（隐藏文件）
 - [ ] `Assets.xcassets/` 整个文件夹齐全

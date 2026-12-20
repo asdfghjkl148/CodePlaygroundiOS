@@ -12,6 +12,10 @@
 		1A00000000000000000022 /* WebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000012 /* WebView.swift */; };
 		1A00000000000000000023 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000014 /* Assets.xcassets */; };
 		1A00000000000000000024 /* www in Resources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000015 /* www */; };
+		1A00000000000000000025 /* Languages.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000016 /* Languages.swift */; };
+		1A00000000000000000026 /* Runner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000017 /* Runner.swift */; };
+		1A00000000000000000027 /* PreviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000018 /* PreviewView.swift */; };
+		1A00000000000000000028 /* FileSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A00000000000000000019 /* FileSupport.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +26,10 @@
 		1A00000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		1A00000000000000000014 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		1A00000000000000000015 /* www */ = {isa = PBXFileReference; lastKnownFileType = folder; path = www; sourceTree = "<group>"; };
+		1A00000000000000000016 /* Languages.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Languages.swift; sourceTree = "<group>"; };
+		1A00000000000000000017 /* Runner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Runner.swift; sourceTree = "<group>"; };
+		1A00000000000000000018 /* PreviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewView.swift; sourceTree = "<group>"; };
+		1A00000000000000000019 /* FileSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileSupport.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -49,6 +57,10 @@
 				1A00000000000000000010 /* App.swift */,
 				1A00000000000000000011 /* ContentView.swift */,
 				1A00000000000000000012 /* WebView.swift */,
+				1A00000000000000000016 /* Languages.swift */,
+				1A00000000000000000017 /* Runner.swift */,
+				1A00000000000000000018 /* PreviewView.swift */,
+				1A00000000000000000019 /* FileSupport.swift */,
 				1A00000000000000000013 /* Info.plist */,
 				1A00000000000000000014 /* Assets.xcassets */,
 				1A00000000000000000015 /* www */,
@@ -137,6 +149,10 @@
 				1A00000000000000000020 /* App.swift in Sources */,
 				1A00000000000000000021 /* ContentView.swift in Sources */,
 				1A00000000000000000022 /* WebView.swift in Sources */,
+				1A00000000000000000025 /* Languages.swift in Sources */,
+				1A00000000000000000026 /* Runner.swift in Sources */,
+				1A00000000000000000027 /* PreviewView.swift in Sources */,
+				1A00000000000000000028 /* FileSupport.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
